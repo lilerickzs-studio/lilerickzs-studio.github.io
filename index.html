@@ -68,7 +68,13 @@ dialog::backdrop{background:#0b0610d9;backdrop-filter:blur(6px)}
 .track img{margin:auto;max-width:100%;max-height:100%;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 18px 40px #0007;opacity:.35;transform:scale(.9);transition:transform .65s cubic-bezier(.22,.8,.2,1),opacity .65s;pointer-events:none}
 .track figure.on img{opacity:1;transform:none}
 .track figure.tall img{max-height:none;width:min(100%,680px)}
-.hint{position:absolute;left:50%;bottom:16px;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:var(--acc);color:#1c1024;font:600 14px Inter,sans-serif;box-shadow:0 8px 22px #0007;pointer-events:none;opacity:0;transform:translate(-50%,16px);transition:opacity .4s,transform .4s}
+.stage.zoom .track figure{overflow:auto;touch-action:pan-x pan-y;cursor:zoom-out}
+.stage.zoom .track figure img{width:200%;max-width:none;max-height:none;margin:0 auto}
+.stage .track figure{cursor:zoom-in}
+.zb{flex:0 0 auto;height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:inherit;font:600 14px Inter,sans-serif;cursor:pointer;margin-left:auto;transition:background .2s,color .2s}
+.zb[aria-pressed=true]{background:var(--acc);color:#1c1024;border-color:var(--acc)}
+.zb[hidden]{display:none}
+.hint{position:absolute;left:50%;bottom:16px;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:var(--acc);color:#1c1024;font:600 14px Inter,sans-serif;box-shadow:0 8px 22px #0007;pointer-events:none;white-space:nowrap;opacity:0;transform:translate(-50%,16px);transition:opacity .4s,transform .4s}
 .hint.on{opacity:1;transform:translate(-50%,0)}
 .hint i{font-style:normal;display:inline-block}
 .track figure::-webkit-scrollbar{width:8px}.track figure::-webkit-scrollbar-thumb{background:var(--acc);border-radius:8px}
@@ -76,8 +82,8 @@ dialog::backdrop{background:#0b0610d9;backdrop-filter:blur(6px)}
 .nav:hover{transform:translateY(-50%) scale(1.1)}
 .prev{left:14px}.next{right:14px}
 .nav[hidden],#vd[hidden]{display:none}
-#vd{margin:0;padding:12px 18px 2px;color:var(--soft)}
-.thumbs{display:flex;gap:10px;padding:12px 18px 18px;overflow-x:auto}
+#vd{margin:0;padding:12px 18px 2px;color:var(--soft);flex:0 0 auto}
+.thumbs{display:flex;gap:10px;padding:14px 18px 18px;overflow-x:auto;overflow-y:hidden;flex:0 0 auto}
 .thumbs:empty{display:none}
 .thumbs button{all:unset;cursor:pointer;flex:0 0 auto;width:76px;height:56px;border-radius:8px;overflow:hidden;border:2px solid transparent;opacity:.5;transition:opacity .25s,border-color .25s,transform .25s}
 .thumbs button[aria-current=true]{opacity:1;border-color:var(--acc);transform:translateY(-3px)}
@@ -101,6 +107,9 @@ footer{padding:24px 0;font-size:14px;color:var(--soft)}
  .grid span{font-size:13px;line-height:1.3;padding:8px 10px 2px}
  .grid small{font-size:12px;padding:0 10px 10px}
  .track figure{padding:12px 10px 70px}
+ .hint{font-size:13px;padding:8px 14px}
+ .zb{padding:0 12px;font-size:13px}
+ .vw header{padding:10px 12px}.vw header b{font-size:16px}
  .track figure.tall img{width:100%}
  .thumbs{padding:10px 12px 12px}.thumbs button{width:60px;height:46px}
  #vd{font-size:14px;padding:10px 12px 0}
@@ -206,7 +215,7 @@ footer{padding:24px 0;font-size:14px;color:var(--soft)}
 <footer><div class="wrap">Erick G. · Perú</div></footer>
 
 <dialog id="dlg" aria-label="Visor de trabajos"><div class="vw">
- <header><div><b id="vt"></b><small id="vc" aria-live="polite"></small></div><button class="x" id="dclose" aria-label="Cerrar">&times;</button></header>
+ <header><div><b id="vt"></b><small id="vc" aria-live="polite"></small></div><button class="zb" id="zoom" aria-pressed="false">Ampliar</button><button class="x" id="dclose" aria-label="Cerrar">&times;</button></header>
  <div class="stage" id="stage"><div class="track" id="track"></div><div class="hint" id="hint" aria-hidden="true">Desliza para ver más <i>&#8595;</i></div><button class="nav prev" id="prev" aria-label="Anterior">&#8249;</button><button class="nav next" id="next" aria-label="Siguiente">&#8250;</button></div>
  <div class="bar"><i id="bar"></i></div>
  <p id="vd"></p>
@@ -251,6 +260,9 @@ const $=id=>document.getElementById(id),dlg=$('dlg'),track=$('track'),th=$('thum
 let S=[],pos=0;
 const hint=$('hint'),curF=()=>track.children[pos];
 const upd=()=>{const f=curF();hint.classList.toggle('on',!!f&&f.scrollHeight>f.clientHeight+30&&f.scrollTop<40)};
+const stg=$('stage'),zb=$('zoom'),setZoom=z=>{stg.classList.toggle('zoom',z);zb.setAttribute('aria-pressed',z);zb.textContent=z?'Reducir':'Ampliar';setTimeout(upd,60)};
+zb.addEventListener('click',()=>setZoom(!stg.classList.contains('zoom')));
+stg.addEventListener('dblclick',e=>{if(!e.target.closest('.nav'))setZoom(!stg.classList.contains('zoom'))});
 const show=n=>{pos=(n+S.length)%S.length;track.style.transform=`translateX(${-pos*100}%)`;
  [...track.children].forEach((f,i)=>f.classList.toggle('on',i===pos));const f=curF();if(f)f.scrollTop=0;setTimeout(upd,60);
  [...th.children].forEach((b,i)=>b.setAttribute('aria-current',i===pos));
@@ -259,7 +271,7 @@ const open=it=>{S=it.f.map((f,j)=>({f,t:it.s?it.s[j]:it.t}));$('vt').textContent
  track.innerHTML=S.map(x=>`<figure><img src="${x.f}.png" alt="${x.t}"></figure>`).join('');
  track.querySelectorAll('figure').forEach(f=>{const im=f.firstChild,mark=()=>{f.classList.toggle('tall',im.naturalHeight>im.naturalWidth*1.15);upd()};im.complete?mark():im.addEventListener('load',mark);f.addEventListener('scroll',upd,{passive:true})});
  th.innerHTML=S.length>1?S.map((x,i)=>`<button data-i="${i}" aria-label="Ver ${x.t}"><img src="${x.f}.png" alt=""></button>`).join(''):'';
- $('prev').hidden=$('next').hidden=S.length<2;track.style.transition='none';show(0);track.offsetWidth;track.style.transition='';dlg.showModal()};
+ $('prev').hidden=$('next').hidden=S.length<2;setZoom(false);track.style.transition='none';show(0);track.offsetWidth;track.style.transition='';dlg.showModal()};
 grid.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(all[+b.dataset.k])});
 $('cvbtn').addEventListener('click',()=>open({f:['cv-final'],t:'CV de Erick Gonzales'}));
 $('prev').addEventListener('click',()=>show(pos-1));$('next').addEventListener('click',()=>show(pos+1));
@@ -270,7 +282,7 @@ dlg.addEventListener('keydown',e=>{const f=curF();if(f&&(e.key==='ArrowDown'||e.
  if(S.length<2)return;if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1)});
 let sx=null,sy=0;$('stage').addEventListener('pointerdown',e=>{if(!e.target.closest('.nav')){sx=e.clientX;sy=e.clientY}});
 $('stage').addEventListener('pointercancel',()=>{sx=null});
-$('stage').addEventListener('pointerup',e=>{if(sx===null||S.length<2)return;const d=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(d)>50&&Math.abs(d)>Math.abs(dy)*1.5)show(pos+(d<0?1:-1))});
+$('stage').addEventListener('pointerup',e=>{if(sx===null||S.length<2||stg.classList.contains('zoom'))return;const d=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(d)>50&&Math.abs(d)>Math.abs(dy)*1.5)show(pos+(d<0?1:-1))});
 addEventListener('resize',upd);
 
 const links=[['Fiverr','https://www.fiverr.com/aiszzs'],['Workana','https://www.workana.com/freelancer/d75df1ec020b5681bcb126236bd6ee66'],['LinkedIn','https://www.linkedin.com/in/erick-gonzales-3a0014421/'],['Malt','https://www.malt.com/profile/erickgonzales']];
