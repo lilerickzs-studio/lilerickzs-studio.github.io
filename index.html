@@ -55,10 +55,35 @@ section h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
 .steps div{border-top:4px solid var(--acc);padding-top:12px}
 .contact{background:var(--band);color:#f3ecf6}
 .contact p{color:#d9cde2}
-dialog{border:0;padding:0;border-radius:16px;max-width:min(92vw,900px);background:var(--card);color:var(--ink)}
-dialog img{display:block;max-width:100%;max-height:80vh;margin:auto}
-dialog div{padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
-dialog::backdrop{background:#000a}
+dialog{border:0;padding:0;border-radius:20px;width:min(94vw,1100px);max-width:none;max-height:94vh;background:var(--card);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:#0b0610d9;backdrop-filter:blur(6px)}
+.vw{display:flex;flex-direction:column;max-height:94vh}
+.vw header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
+.vw header b{font-family:Sora,Inter,sans-serif;font-size:18px;line-height:1.25}
+.vw header small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.x{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+.stage{position:relative;overflow:hidden;background:#140b1a;touch-action:pan-y;user-select:none}
+.track{display:flex;transition:transform .65s cubic-bezier(.22,.8,.2,1)}
+.track figure{margin:0;flex:0 0 100%;display:grid;place-items:center;height:min(66vh,700px);padding:18px}
+.track img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 18px 40px #0007;opacity:.35;transform:scale(.9);transition:transform .65s cubic-bezier(.22,.8,.2,1),opacity .65s;pointer-events:none}
+.track figure.on img{opacity:1;transform:none}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fffffff0;color:#1c1024;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 18px #0006;transition:transform .2s}
+.nav:hover{transform:translateY(-50%) scale(1.1)}
+.prev{left:14px}.next{right:14px}
+.nav[hidden],#vd[hidden]{display:none}
+#vd{margin:0;padding:12px 18px 2px;color:var(--soft)}
+.thumbs{display:flex;gap:10px;padding:12px 18px 18px;overflow-x:auto}
+.thumbs:empty{display:none}
+.thumbs button{all:unset;cursor:pointer;flex:0 0 auto;width:76px;height:56px;border-radius:8px;overflow:hidden;border:2px solid transparent;opacity:.5;transition:opacity .25s,border-color .25s,transform .25s}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--acc);transform:translateY(-3px)}
+.thumbs button:focus-visible{outline:2px solid var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .65s cubic-bezier(.22,.8,.2,1)}
+.grid .deck{position:relative;aspect-ratio:1;overflow:hidden;background:radial-gradient(circle at 30% 20%,#5a2f6e,#1c1024 75%)}
+.grid button .deck img{position:absolute;left:50%;top:50%;width:auto;height:auto;max-width:64%;max-height:74%;aspect-ratio:auto;object-fit:contain;background:none;border-radius:8px;box-shadow:0 12px 26px #0008;transform:translate(-50%,-50%) translateX(calc(var(--o)*16%)) rotate(calc(var(--o)*8deg)) scale(calc(1 - var(--a)*.08));transition:transform .6s cubic-bezier(.22,.8,.2,1)}
+.grid button.proj:hover .deck img,.grid button.proj:focus-visible .deck img{transform:translate(-50%,-50%) translateX(calc(var(--o)*46%)) rotate(calc(var(--o)*12deg)) scale(calc(1 - var(--a)*.12))}
+.deck em{position:absolute;left:12px;bottom:12px;z-index:5;font-style:normal;font-size:13px;font-weight:600;background:var(--acc);color:#1c1024;padding:5px 11px;border-radius:99px;box-shadow:0 4px 12px #0005}
 footer{padding:24px 0;font-size:14px;color:var(--soft)}
 @media(max-width:760px){.hero .wrap,.cv{grid-template-columns:minmax(0,1fr)}.hero img{max-width:340px}}
 @media(max-width:600px){
@@ -70,6 +95,10 @@ footer{padding:24px 0;font-size:14px;color:var(--soft)}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .grid span{font-size:13px;line-height:1.3;padding:8px 10px 2px}
  .grid small{font-size:12px;padding:0 10px 10px}
+ .track figure{height:58vh;padding:10px}
+ .nav{width:40px;height:40px;font-size:24px}.prev{left:8px}.next{right:8px}
+ .deck em{font-size:11px;left:8px;bottom:8px;padding:4px 9px}
+ dialog{width:100vw;max-height:100vh;border-radius:16px 16px 0 0;margin:auto auto 0}
  .svc,.steps{gap:12px}.svc div{padding:18px}
  .contact .row .btn{flex:1 1 40%;justify-content:center}
 }
@@ -91,11 +120,13 @@ footer{padding:24px 0;font-size:14px;color:var(--soft)}
  .grid button{transition:transform .25s,box-shadow .25s,opacity .6s}
  .grid button:hover{transform:translateY(-6px);box-shadow:0 14px 30px #0003}
  .grid button:hover img{transform:scale(1.06)}
- .grid button.new{animation:up .5s both}
+ .grid button.new{animation:up .6s cubic-bezier(.22,.8,.2,1) both}
+ .grid button.new:not(.in){animation-play-state:paused}
  .svc div{transition:transform .25s,border-color .25s}.svc div:hover{transform:translateY(-5px);border-color:var(--acc)}
  .steps div{transition:transform .25s}.steps div:hover{transform:translateX(6px)}
  dialog[open]{animation:pop .3s both}
 }
+@media(prefers-reduced-motion:reduce){.track,.track img,.bar i,.grid button .deck img{transition:none}}
 @keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 @keyframes float{50%{transform:translateY(-10px)}}
@@ -158,7 +189,13 @@ footer{padding:24px 0;font-size:14px;color:var(--soft)}
 
 <footer><div class="wrap">Erick G. · Perú</div></footer>
 
-<dialog id="dlg"><img id="dimg" alt=""><div><b id="dtxt"></b><button class="btn" id="dclose">Cerrar</button></div></dialog>
+<dialog id="dlg" aria-label="Visor de trabajos"><div class="vw">
+ <header><div><b id="vt"></b><small id="vc" aria-live="polite"></small></div><button class="x" id="dclose" aria-label="Cerrar">&times;</button></header>
+ <div class="stage" id="stage"><div class="track" id="track"></div><button class="nav prev" id="prev" aria-label="Anterior">&#8249;</button><button class="nav next" id="next" aria-label="Siguiente">&#8250;</button></div>
+ <div class="bar"><i id="bar"></i></div>
+ <p id="vd"></p>
+ <div class="thumbs" id="thumbs"></div>
+</div></dialog>
 
 <script>
 {
@@ -173,25 +210,45 @@ const steps=[['Me cuentas','Qué necesitas, tu marca y tus fechas.'],['Primera v
 document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div><h3 style="font-size:19px">${t}</h3><p style="margin:6px 0 0;color:var(--soft)">${d}</p></div>`).join('');
 
 const items=[
- ['cafe1','Calendario de contenido semanal — Café Aroma','Diseño',1],['cafe2','Plan semanal de Instagram — Café Aroma','Diseño',1],['cafe3','Post del lunes: capuchino de la casa — Café Aroma','Diseño',1],
+ {f:['cafe1','cafe2','cafe3'],t:'Calendario de contenido para Instagram — Café Aroma',c:'Diseño',d:'Una semana de Instagram para una cafetería: siete publicaciones con su idea, hora sugerida y objetivo.',s:['Portada del calendario','Plan semanal de un vistazo','Post del lunes: capuchino de la casa']},
  ['rest1','Promo 2x1 — Sabor Andino','Diseño'],['rest2','Plato estrella: pique macho — Sabor Andino','Diseño'],['rest3','Horario de delivery — Sabor Andino','Diseño'],
- ['menu-casa-olivar','Carta elegante — Casa Olivar','Diseño'],['menu-rincon-paceno','Menú del día — Rincón Paceño','Diseño'],['promo-don-leo','Combo familiar — Pollería Don Leo','Diseño'],
+ {f:['menu-casa-olivar','menu-rincon-paceno','promo-don-leo'],t:'Cartas y promos para restaurantes',c:'Diseño',d:'Una carta elegante, un menú del día y una promo para redes, con precios en soles y dólares.',s:['Carta elegante — Casa Olivar','Menú del día — Rincón Paceño','Combo familiar — Pollería Don Leo']},
  ['banner-linkedin','Banner profesional para LinkedIn','Diseño'],['gig-asistente-virtual','Portada de servicio: asistente virtual','Diseño'],['gig-data-entry','Portada de servicio: data entry','Diseño'],
  ['salud-presion','5 hábitos para la presión arterial','Salud'],['clin1','¿Cómo funciona la telemedicina? — Clínica Salud+','Salud'],['clin2','Señales para ir a emergencias — Clínica Salud+','Salud'],['clin3','Prepárate para tu consulta online — Clínica Salud+','Salud'],
  ['reporte-ventas','Reporte mensual de ventas — Tienda Luna','Asistente virtual'],['kit1','5 plantillas de respuesta a clientes — Tienda Luna','Asistente virtual'],['kit2','Agenda semanal del asistente — Tienda Luna','Asistente virtual'],['kit3','Checklist diario del asistente — Tienda Luna','Asistente virtual']];
 const cats=['Todos','Diseño','Salud','Asistente virtual'];
 const grid=document.getElementById('grid'),fil=document.getElementById('filters');
 let cur='Todos';
-const draw=()=>{grid.innerHTML=items.filter(i=>cur==='Todos'||i[2]===cur).map(([f,t,c,w],k)=>`<button class="new" style="animation-delay:${k*60}ms" data-f="${f}" data-t="${t}"><img src="${f}.png" alt="${t}" loading="lazy"${w?' style="object-fit:contain"':''}><span>${t}</span><small>${c}</small></button>`).join('');
- fil.innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}${c==='Todos'?' ('+items.length+')':''}</button>`).join('')};
+const all=items.map(i=>Array.isArray(i)?{f:[i[0]],t:i[1],c:i[2]}:i);
+const OFF=[0,-1,1,-2,2],card=(it,k)=>{const n=it.f.length,d=`style="animation-delay:${(k%4)*90}ms" data-k="${all.indexOf(it)}"`;
+ if(n<2)return `<button class="new" ${d}><img src="${it.f[0]}.png" alt="${it.t}" loading="lazy"><span>${it.t}</span><small>${it.c}</small></button>`;
+ return `<button class="new proj" ${d} aria-label="Ver proyecto: ${it.t}"><div class="deck">${it.f.map((f,j)=>`<img src="${f}.png" alt="" loading="lazy" style="--o:${OFF[j]??j};--a:${Math.abs(OFF[j]??j)};z-index:${5-Math.abs(OFF[j]??j)}">`).join('')}<em>${n} piezas · Ver proyecto</em></div><span>${it.t}</span><small>${it.c} · Proyecto</small></button>`};
+const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');gio.unobserve(e.target)}}),{threshold:.15});
+const draw=()=>{grid.innerHTML=all.filter(i=>cur==='Todos'||i.c===cur).map(card).join('');
+ grid.querySelectorAll('button').forEach(b=>gio.observe(b));
+ fil.innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}${c==='Todos'?' ('+all.length+')':''}</button>`).join('')};
 draw();
+grid.addEventListener('animationend',e=>{if(e.target.matches('button.new'))e.target.classList.remove('new','in')});
 fil.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
-const dlg=document.getElementById('dlg'),di=document.getElementById('dimg'),dt=document.getElementById('dtxt');
-const open=(src,t)=>{di.src=src;di.alt=t;dt.textContent=t;dlg.showModal()};
-grid.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(`${b.dataset.f}.png`,b.dataset.t)});
-document.getElementById('cvbtn').addEventListener('click',()=>open('cv-final.png','CV de Erick Gonzales'));
-document.getElementById('dclose').addEventListener('click',()=>dlg.close());
+const $=id=>document.getElementById(id),dlg=$('dlg'),track=$('track'),th=$('thumbs');
+let S=[],pos=0;
+const show=n=>{pos=(n+S.length)%S.length;track.style.transform=`translateX(${-pos*100}%)`;
+ [...track.children].forEach((f,i)=>f.classList.toggle('on',i===pos));
+ [...th.children].forEach((b,i)=>b.setAttribute('aria-current',i===pos));
+ $('vc').textContent=(S.length>1?`${pos+1} de ${S.length} · `:'')+S[pos].t;$('bar').style.width=`${(pos+1)/S.length*100}%`};
+const open=it=>{S=it.f.map((f,j)=>({f,t:it.s?it.s[j]:it.t}));$('vt').textContent=it.t;$('vd').textContent=it.d||'';$('vd').hidden=!it.d;
+ track.innerHTML=S.map(x=>`<figure><img src="${x.f}.png" alt="${x.t}"></figure>`).join('');
+ th.innerHTML=S.length>1?S.map((x,i)=>`<button data-i="${i}" aria-label="Ver ${x.t}"><img src="${x.f}.png" alt=""></button>`).join(''):'';
+ $('prev').hidden=$('next').hidden=S.length<2;track.style.transition='none';show(0);track.offsetWidth;track.style.transition='';dlg.showModal()};
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(all[+b.dataset.k])});
+$('cvbtn').addEventListener('click',()=>open({f:['cv-final'],t:'CV de Erick Gonzales'}));
+$('prev').addEventListener('click',()=>show(pos-1));$('next').addEventListener('click',()=>show(pos+1));
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(S.length<2)return;if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1)});
+let sx=null;$('stage').addEventListener('pointerdown',e=>{if(!e.target.closest('.nav'))sx=e.clientX});
+$('stage').addEventListener('pointerup',e=>{if(sx===null||S.length<2)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40)show(pos+(d<0?1:-1))});
 
 const links=[['Fiverr','https://www.fiverr.com/aiszzs'],['Workana','https://www.workana.com/freelancer/d75df1ec020b5681bcb126236bd6ee66'],['LinkedIn','https://www.linkedin.com/in/erick-gonzales-3a0014421/'],['Malt','https://www.malt.com/profile/erickgonzales']];
 document.getElementById('links').innerHTML=links.map(([n,u])=>`<a class="btn${n==='Fiverr'?'':' o'}" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
