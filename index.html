@@ -211,11 +211,12 @@ document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div><h3 style="f
 
 const items=[
  {f:['cafe1','cafe2','cafe3'],t:'Calendario de contenido para Instagram — Café Aroma',c:'Diseño',d:'Una semana de Instagram para una cafetería: siete publicaciones con su idea, hora sugerida y objetivo.',s:['Portada del calendario','Plan semanal de un vistazo','Post del lunes: capuchino de la casa']},
- ['rest1','Promo 2x1 — Sabor Andino','Diseño'],['rest2','Plato estrella: pique macho — Sabor Andino','Diseño'],['rest3','Horario de delivery — Sabor Andino','Diseño'],
  {f:['menu-casa-olivar','menu-rincon-paceno','promo-don-leo'],t:'Cartas y promos para restaurantes',c:'Diseño',d:'Una carta elegante, un menú del día y una promo para redes, con precios en soles y dólares.',s:['Carta elegante — Casa Olivar','Menú del día — Rincón Paceño','Combo familiar — Pollería Don Leo']},
- ['banner-linkedin','Banner profesional para LinkedIn','Diseño'],['gig-asistente-virtual','Portada de servicio: asistente virtual','Diseño'],['gig-data-entry','Portada de servicio: data entry','Diseño'],
- ['salud-presion','5 hábitos para la presión arterial','Salud'],['clin1','¿Cómo funciona la telemedicina? — Clínica Salud+','Salud'],['clin2','Señales para ir a emergencias — Clínica Salud+','Salud'],['clin3','Prepárate para tu consulta online — Clínica Salud+','Salud'],
- ['reporte-ventas','Reporte mensual de ventas — Tienda Luna','Asistente virtual'],['kit1','5 plantillas de respuesta a clientes — Tienda Luna','Asistente virtual'],['kit2','Agenda semanal del asistente — Tienda Luna','Asistente virtual'],['kit3','Checklist diario del asistente — Tienda Luna','Asistente virtual']];
+ {f:['rest1','rest2','rest3'],t:'Campaña para redes — Sabor Andino',c:'Diseño',d:'Tres posts para un restaurante de comida andina: una promoción, el plato estrella y el horario de delivery.',s:['Promo 2x1 en salteñas','Plato estrella: pique macho','Horario de delivery']},
+ {f:['banner-linkedin','gig-asistente-virtual','gig-data-entry'],t:'Marca personal y portadas de servicio',c:'Diseño',d:'Banner de LinkedIn y portadas para ofrecer servicios en plataformas freelance.',s:['Banner profesional para LinkedIn','Portada de servicio: asistente virtual','Portada de servicio: data entry']},
+ {f:['clin1','clin2','clin3'],t:'Contenido de telemedicina — Clínica Salud+',c:'Salud',d:'Serie de infografías para pacientes: cómo funciona la consulta online, cuándo ir a emergencias y cómo prepararse.',s:['¿Cómo funciona la telemedicina?','Señales para ir a emergencias','Prepárate para tu consulta online']},
+ ['salud-presion','5 hábitos para la presión arterial','Salud'],
+ {f:['reporte-ventas','kit1','kit2','kit3'],t:'Kit de asistente virtual — Tienda Luna',c:'Asistente virtual',d:'Reporte mensual de ventas, plantillas de respuesta, agenda semanal y checklist diario para una tienda online.',s:['Reporte mensual de ventas','5 plantillas de respuesta a clientes','Agenda semanal del asistente','Checklist diario del asistente']}];
 const cats=['Todos','Diseño','Salud','Asistente virtual'];
 const grid=document.getElementById('grid'),fil=document.getElementById('filters');
 let cur='Todos';
@@ -226,7 +227,7 @@ const OFF=[0,-1,1,-2,2],card=(it,k)=>{const n=it.f.length,d=`style="animation-de
 const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');gio.unobserve(e.target)}}),{threshold:.15});
 const draw=()=>{grid.innerHTML=all.filter(i=>cur==='Todos'||i.c===cur).map(card).join('');
  grid.querySelectorAll('button').forEach(b=>gio.observe(b));
- fil.innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}${c==='Todos'?' ('+all.length+')':''}</button>`).join('')};
+ fil.innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}${c==='Todos'?' ('+all.reduce((n,i)=>n+i.f.length,0)+')':''}</button>`).join('')};
 draw();
 grid.addEventListener('animationend',e=>{if(e.target.matches('button.new'))e.target.classList.remove('new','in')});
 fil.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
