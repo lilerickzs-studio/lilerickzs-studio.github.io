@@ -61,13 +61,39 @@ dialog div{padding:14px 18px;display:flex;justify-content:space-between;gap:12px
 dialog::backdrop{background:#000a}
 footer{padding:24px 0;font-size:14px;color:var(--soft)}
 @media(max-width:760px){.hero .wrap,.cv{grid-template-columns:minmax(0,1fr)}.hero img{max-width:340px}}
-@media(prefers-reduced-motion:no-preference){.grid button{transition:transform .15s}.grid button:hover{transform:translateY(-3px)}}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;pointer-events:none}
+.b1{width:420px;height:420px;background:var(--acc);top:-120px;right:-80px}
+.b2{width:360px;height:360px;background:#7b3fa0;bottom:-140px;left:-100px}
+.grid img{transition:transform .5s}
+@media(prefers-reduced-motion:no-preference){
+ .hero h1,.hero p,.hero .tags,.hero .row{animation:up .8s both}
+ .hero p{animation-delay:.15s}.hero .tags{animation-delay:.3s}.hero .row{animation-delay:.45s}
+ .hero img{animation:pop .9s .2s both,float 6s 1.2s ease-in-out infinite}
+ .b1{animation:drift 14s ease-in-out infinite alternate}.b2{animation:drift 18s ease-in-out infinite alternate-reverse}
+ .tags span{transition:transform .2s,background .2s}.tags span:hover{transform:translateY(-3px);background:var(--acc);color:#1c1024}
+ .btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #ff6b4a55}
+ [data-r]{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+ [data-r].in{opacity:1;transform:none}
+ .grid button{transition:transform .25s,box-shadow .25s,opacity .6s}
+ .grid button:hover{transform:translateY(-6px);box-shadow:0 14px 30px #0003}
+ .grid button:hover img{transform:scale(1.06)}
+ .grid button.new{animation:up .5s both}
+ .svc div{transition:transform .25s,border-color .25s}.svc div:hover{transform:translateY(-5px);border-color:var(--acc)}
+ .steps div{transition:transform .25s}.steps div:hover{transform:translateX(6px)}
+ dialog[open]{animation:pop .3s both}
+}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.15)}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><b>Erick G.</b><a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#cv">CV</a><a href="#contacto">Contacto</a></div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero"><span class="blob b1"></span><span class="blob b2"></span><div class="wrap">
  <div>
   <h1>Diseño gráfico y asistencia virtual en español</h1>
   <p>Soy Erick, de Perú. Diseño piezas para redes sociales, menús y promociones desde 2021, y ayudo a negocios y clínicas con correos, agenda, data entry y textos de salud. Estudio Medicina, así que tus contenidos de salud salen claros y bien revisados.</p>
@@ -142,7 +168,7 @@ const items=[
 const cats=['Todos','Diseño','Salud','Asistente virtual'];
 const grid=document.getElementById('grid'),fil=document.getElementById('filters');
 let cur='Todos';
-const draw=()=>{grid.innerHTML=items.filter(i=>cur==='Todos'||i[2]===cur).map(([f,t,c])=>`<button data-f="${f}" data-t="${t}"><img src="${f}.png" alt="${t}" loading="lazy"><span>${t}</span><small>${c}</small></button>`).join('');
+const draw=()=>{grid.innerHTML=items.filter(i=>cur==='Todos'||i[2]===cur).map(([f,t,c],k)=>`<button class="new" style="animation-delay:${k*60}ms" data-f="${f}" data-t="${t}"><img src="${f}.png" alt="${t}" loading="lazy"><span>${t}</span><small>${c}</small></button>`).join('');
  fil.innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}${c==='Todos'?' ('+items.length+')':''}</button>`).join('')};
 draw();
 fil.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
@@ -155,6 +181,8 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 const links=[['Fiverr','https://www.fiverr.com/aiszzs'],['Workana','https://www.workana.com/freelancer/d75df1ec020b5681bcb126236bd6ee66'],['LinkedIn','https://www.linkedin.com/in/erick-gonzales-3a0014421/'],['Malt','https://www.malt.com/profile/erickgonzales']];
 document.getElementById('links').innerHTML=links.map(([n,u])=>`<a class="btn${n==='Fiverr'?'':' o'}" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll("section h2,section .lead,.svc div,.steps div,.cv>*,.contact .wrap>*").forEach((el,k)=>{el.dataset.r="";el.style.transitionDelay=(k%4)*90+"ms";io.observe(el)});
 }
 </script>
 </body>
