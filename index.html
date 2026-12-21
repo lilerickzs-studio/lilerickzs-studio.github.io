@@ -134,7 +134,7 @@ footer{padding:24px 0;font-size:14px;color:var(--soft)}
 .b1{width:420px;height:420px;background:var(--acc);top:-120px;right:-80px}
 .b2{width:360px;height:360px;background:#7b3fa0;bottom:-140px;left:-100px}
 .grid img{transition:transform .5s}
-@media(prefers-reduced-motion:no-preference){
+@media all{
  nav{animation:navin .7s cubic-bezier(.2,.8,.2,1) both}
  .hero h1 .w>span{animation:wordup .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--i)*70ms)}
  .hero p,.hero .row{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
@@ -168,7 +168,6 @@ footer{padding:24px 0;font-size:14px;color:var(--soft)}
  dialog[open] .thumbs button:nth-child(2){animation-delay:.08s}dialog[open] .thumbs button:nth-child(3){animation-delay:.16s}dialog[open] .thumbs button:nth-child(4){animation-delay:.24s}
  .hint i{animation:bob 1.2s ease-in-out infinite}
 }
-@media(prefers-reduced-motion:reduce){.track,.track img,.bar i,.grid button .deck img{transition:none}}
 @keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @keyframes dlgin{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes wordup{from{transform:translateY(110%) rotate(4deg)}to{transform:none}}
@@ -249,7 +248,7 @@ footer{padding:24px 0;font-size:14px;color:var(--soft)}
 
 <script>
 {
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=false;
 {const h=document.querySelector('.hero h1');h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
  document.querySelectorAll('.hero .tags span').forEach((t,i)=>t.style.setProperty('--i',i))}
 const svc=[
