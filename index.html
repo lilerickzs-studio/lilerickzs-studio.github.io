@@ -173,15 +173,16 @@ const steps=[['Me cuentas','Qué necesitas, tu marca y tus fechas.'],['Primera v
 document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div><h3 style="font-size:19px">${t}</h3><p style="margin:6px 0 0;color:var(--soft)">${d}</p></div>`).join('');
 
 const items=[
- ['cafe1','Calendario de contenido semanal — Café Aroma','Diseño'],['cafe2','Plan semanal de Instagram — Café Aroma','Diseño'],['cafe3','Post del lunes: capuchino de la casa — Café Aroma','Diseño'],
+ ['cafe1','Calendario de contenido semanal — Café Aroma','Diseño',1],['cafe2','Plan semanal de Instagram — Café Aroma','Diseño',1],['cafe3','Post del lunes: capuchino de la casa — Café Aroma','Diseño',1],
  ['rest1','Promo 2x1 — Sabor Andino','Diseño'],['rest2','Plato estrella: pique macho — Sabor Andino','Diseño'],['rest3','Horario de delivery — Sabor Andino','Diseño'],
+ ['menu-casa-olivar','Carta elegante — Casa Olivar','Diseño'],['menu-rincon-paceno','Menú del día — Rincón Paceño','Diseño'],['promo-don-leo','Combo familiar — Pollería Don Leo','Diseño'],
  ['banner-linkedin','Banner profesional para LinkedIn','Diseño'],['gig-asistente-virtual','Portada de servicio: asistente virtual','Diseño'],['gig-data-entry','Portada de servicio: data entry','Diseño'],
  ['salud-presion','5 hábitos para la presión arterial','Salud'],['clin1','¿Cómo funciona la telemedicina? — Clínica Salud+','Salud'],['clin2','Señales para ir a emergencias — Clínica Salud+','Salud'],['clin3','Prepárate para tu consulta online — Clínica Salud+','Salud'],
  ['reporte-ventas','Reporte mensual de ventas — Tienda Luna','Asistente virtual'],['kit1','5 plantillas de respuesta a clientes — Tienda Luna','Asistente virtual'],['kit2','Agenda semanal del asistente — Tienda Luna','Asistente virtual'],['kit3','Checklist diario del asistente — Tienda Luna','Asistente virtual']];
 const cats=['Todos','Diseño','Salud','Asistente virtual'];
 const grid=document.getElementById('grid'),fil=document.getElementById('filters');
 let cur='Todos';
-const draw=()=>{grid.innerHTML=items.filter(i=>cur==='Todos'||i[2]===cur).map(([f,t,c],k)=>`<button class="new" style="animation-delay:${k*60}ms" data-f="${f}" data-t="${t}"><img src="${f}.png" alt="${t}" loading="lazy"><span>${t}</span><small>${c}</small></button>`).join('');
+const draw=()=>{grid.innerHTML=items.filter(i=>cur==='Todos'||i[2]===cur).map(([f,t,c,w],k)=>`<button class="new" style="animation-delay:${k*60}ms" data-f="${f}" data-t="${t}"><img src="${f}.png" alt="${t}" loading="lazy"${w?' style="object-fit:contain"':''}><span>${t}</span><small>${c}</small></button>`).join('');
  fil.innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}${c==='Todos'?' ('+items.length+')':''}</button>`).join('')};
 draw();
 fil.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
