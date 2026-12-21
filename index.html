@@ -61,6 +61,18 @@ dialog div{padding:14px 18px;display:flex;justify-content:space-between;gap:12px
 dialog::backdrop{background:#000a}
 footer{padding:24px 0;font-size:14px;color:var(--soft)}
 @media(max-width:760px){.hero .wrap,.cv{grid-template-columns:minmax(0,1fr)}.hero img{max-width:340px}}
+@media(max-width:600px){
+ nav .wrap{gap:12px;height:54px}nav a{font-size:14px}
+ .hero .wrap{padding-block:32px 40px;gap:28px}
+ .hero img{max-width:280px;margin:0 auto;display:block}
+ .hero .row .btn{flex:1;justify-content:center}
+ section{padding-block:40px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .grid span{font-size:13px;line-height:1.3;padding:8px 10px 2px}
+ .grid small{font-size:12px;padding:0 10px 10px}
+ .svc,.steps{gap:12px}.svc div{padding:18px}
+ .contact .row .btn{flex:1 1 40%;justify-content:center}
+}
 .hero{position:relative;overflow:hidden}
 .hero .wrap{position:relative;z-index:1}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;pointer-events:none}
