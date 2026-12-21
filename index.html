@@ -55,18 +55,23 @@ section h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
 .steps div{border-top:4px solid var(--acc);padding-top:12px}
 .contact{background:var(--band);color:#f3ecf6}
 .contact p{color:#d9cde2}
-dialog{border:0;padding:0;border-radius:20px;width:min(94vw,1100px);max-width:none;max-height:94vh;background:var(--card);color:var(--ink);overflow:hidden}
+dialog{border:0;padding:0;border-radius:20px;width:min(94vw,1100px);max-width:none;height:min(94vh,940px);max-height:none;background:var(--card);color:var(--ink);overflow:hidden}
 dialog::backdrop{background:#0b0610d9;backdrop-filter:blur(6px)}
-.vw{display:flex;flex-direction:column;max-height:94vh}
+.vw{display:flex;flex-direction:column;height:100%}
 .vw header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
 .vw header b{font-family:Sora,Inter,sans-serif;font-size:18px;line-height:1.25}
 .vw header small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
 .x{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer}
-.stage{position:relative;overflow:hidden;background:#140b1a;touch-action:pan-y;user-select:none}
-.track{display:flex;transition:transform .65s cubic-bezier(.22,.8,.2,1)}
-.track figure{margin:0;flex:0 0 100%;display:grid;place-items:center;height:min(66vh,700px);padding:18px}
-.track img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 18px 40px #0007;opacity:.35;transform:scale(.9);transition:transform .65s cubic-bezier(.22,.8,.2,1),opacity .65s;pointer-events:none}
+.stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#140b1a;user-select:none}
+.track{display:flex;height:100%;transition:transform .65s cubic-bezier(.22,.8,.2,1)}
+.track figure{margin:0;flex:0 0 100%;height:100%;display:flex;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:22px 70px;scrollbar-width:thin;scrollbar-color:var(--acc) transparent}
+.track img{margin:auto;max-width:100%;max-height:100%;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 18px 40px #0007;opacity:.35;transform:scale(.9);transition:transform .65s cubic-bezier(.22,.8,.2,1),opacity .65s;pointer-events:none}
 .track figure.on img{opacity:1;transform:none}
+.track figure.tall img{max-height:none;width:min(100%,680px)}
+.hint{position:absolute;left:50%;bottom:16px;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:var(--acc);color:#1c1024;font:600 14px Inter,sans-serif;box-shadow:0 8px 22px #0007;pointer-events:none;opacity:0;transform:translate(-50%,16px);transition:opacity .4s,transform .4s}
+.hint.on{opacity:1;transform:translate(-50%,0)}
+.hint i{font-style:normal;display:inline-block}
+.track figure::-webkit-scrollbar{width:8px}.track figure::-webkit-scrollbar-thumb{background:var(--acc);border-radius:8px}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fffffff0;color:#1c1024;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 18px #0006;transition:transform .2s}
 .nav:hover{transform:translateY(-50%) scale(1.1)}
 .prev{left:14px}.next{right:14px}
@@ -95,10 +100,13 @@ footer{padding:24px 0;font-size:14px;color:var(--soft)}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .grid span{font-size:13px;line-height:1.3;padding:8px 10px 2px}
  .grid small{font-size:12px;padding:0 10px 10px}
- .track figure{height:58vh;padding:10px}
+ .track figure{padding:12px 10px 70px}
+ .track figure.tall img{width:100%}
+ .thumbs{padding:10px 12px 12px}.thumbs button{width:60px;height:46px}
+ #vd{font-size:14px;padding:10px 12px 0}
  .nav{width:40px;height:40px;font-size:24px}.prev{left:8px}.next{right:8px}
  .deck em{font-size:11px;left:8px;bottom:8px;padding:4px 9px}
- dialog{width:100vw;max-height:100vh;border-radius:16px 16px 0 0;margin:auto auto 0}
+ dialog{width:100vw;height:100dvh;border-radius:0;margin:0}
  .svc,.steps{gap:12px}.svc div{padding:18px}
  .contact .row .btn{flex:1 1 40%;justify-content:center}
 }
@@ -124,10 +132,18 @@ footer{padding:24px 0;font-size:14px;color:var(--soft)}
  .grid button.new:not(.in){animation-play-state:paused}
  .svc div{transition:transform .25s,border-color .25s}.svc div:hover{transform:translateY(-5px);border-color:var(--acc)}
  .steps div{transition:transform .25s}.steps div:hover{transform:translateX(6px)}
- dialog[open]{animation:pop .3s both}
+ dialog[open]{animation:dlgin .55s cubic-bezier(.22,.8,.2,1) both}
+ dialog[open]::backdrop{animation:fade .45s both}
+ dialog[open] .vw header{animation:up .6s .12s cubic-bezier(.22,.8,.2,1) both}
+ dialog[open] .thumbs button{animation:up .5s cubic-bezier(.22,.8,.2,1) both}
+ dialog[open] .thumbs button:nth-child(2){animation-delay:.08s}dialog[open] .thumbs button:nth-child(3){animation-delay:.16s}dialog[open] .thumbs button:nth-child(4){animation-delay:.24s}
+ .hint i{animation:bob 1.2s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:reduce){.track,.track img,.bar i,.grid button .deck img{transition:none}}
 @keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes dlgin{from{opacity:0;transform:translateY(40px) scale(.94);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fade{from{opacity:0}}
+@keyframes bob{50%{transform:translateY(5px)}}
 @keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 @keyframes float{50%{transform:translateY(-10px)}}
 @keyframes drift{to{transform:translate(-60px,50px) scale(1.15)}}
@@ -191,7 +207,7 @@ footer{padding:24px 0;font-size:14px;color:var(--soft)}
 
 <dialog id="dlg" aria-label="Visor de trabajos"><div class="vw">
  <header><div><b id="vt"></b><small id="vc" aria-live="polite"></small></div><button class="x" id="dclose" aria-label="Cerrar">&times;</button></header>
- <div class="stage" id="stage"><div class="track" id="track"></div><button class="nav prev" id="prev" aria-label="Anterior">&#8249;</button><button class="nav next" id="next" aria-label="Siguiente">&#8250;</button></div>
+ <div class="stage" id="stage"><div class="track" id="track"></div><div class="hint" id="hint" aria-hidden="true">Desliza para ver más <i>&#8595;</i></div><button class="nav prev" id="prev" aria-label="Anterior">&#8249;</button><button class="nav next" id="next" aria-label="Siguiente">&#8250;</button></div>
  <div class="bar"><i id="bar"></i></div>
  <p id="vd"></p>
  <div class="thumbs" id="thumbs"></div>
@@ -233,12 +249,15 @@ grid.addEventListener('animationend',e=>{if(e.target.matches('button.new'))e.tar
 fil.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
 const $=id=>document.getElementById(id),dlg=$('dlg'),track=$('track'),th=$('thumbs');
 let S=[],pos=0;
+const hint=$('hint'),curF=()=>track.children[pos];
+const upd=()=>{const f=curF();hint.classList.toggle('on',!!f&&f.scrollHeight>f.clientHeight+30&&f.scrollTop<40)};
 const show=n=>{pos=(n+S.length)%S.length;track.style.transform=`translateX(${-pos*100}%)`;
- [...track.children].forEach((f,i)=>f.classList.toggle('on',i===pos));
+ [...track.children].forEach((f,i)=>f.classList.toggle('on',i===pos));const f=curF();if(f)f.scrollTop=0;setTimeout(upd,60);
  [...th.children].forEach((b,i)=>b.setAttribute('aria-current',i===pos));
  $('vc').textContent=(S.length>1?`${pos+1} de ${S.length} · `:'')+S[pos].t;$('bar').style.width=`${(pos+1)/S.length*100}%`};
 const open=it=>{S=it.f.map((f,j)=>({f,t:it.s?it.s[j]:it.t}));$('vt').textContent=it.t;$('vd').textContent=it.d||'';$('vd').hidden=!it.d;
  track.innerHTML=S.map(x=>`<figure><img src="${x.f}.png" alt="${x.t}"></figure>`).join('');
+ track.querySelectorAll('figure').forEach(f=>{const im=f.firstChild,mark=()=>{f.classList.toggle('tall',im.naturalHeight>im.naturalWidth*1.15);upd()};im.complete?mark():im.addEventListener('load',mark);f.addEventListener('scroll',upd,{passive:true})});
  th.innerHTML=S.length>1?S.map((x,i)=>`<button data-i="${i}" aria-label="Ver ${x.t}"><img src="${x.f}.png" alt=""></button>`).join(''):'';
  $('prev').hidden=$('next').hidden=S.length<2;track.style.transition='none';show(0);track.offsetWidth;track.style.transition='';dlg.showModal()};
 grid.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(all[+b.dataset.k])});
@@ -247,9 +266,12 @@ $('prev').addEventListener('click',()=>show(pos-1));$('next').addEventListener('
 th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 $('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-dlg.addEventListener('keydown',e=>{if(S.length<2)return;if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1)});
-let sx=null;$('stage').addEventListener('pointerdown',e=>{if(!e.target.closest('.nav'))sx=e.clientX});
-$('stage').addEventListener('pointerup',e=>{if(sx===null||S.length<2)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40)show(pos+(d<0?1:-1))});
+dlg.addEventListener('keydown',e=>{const f=curF();if(f&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();f.scrollBy({top:e.key==='ArrowDown'?220:-220,behavior:'smooth'})}
+ if(S.length<2)return;if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1)});
+let sx=null,sy=0;$('stage').addEventListener('pointerdown',e=>{if(!e.target.closest('.nav')){sx=e.clientX;sy=e.clientY}});
+$('stage').addEventListener('pointercancel',()=>{sx=null});
+$('stage').addEventListener('pointerup',e=>{if(sx===null||S.length<2)return;const d=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(d)>50&&Math.abs(d)>Math.abs(dy)*1.5)show(pos+(d<0?1:-1))});
+addEventListener('resize',upd);
 
 const links=[['Fiverr','https://www.fiverr.com/aiszzs'],['Workana','https://www.workana.com/freelancer/d75df1ec020b5681bcb126236bd6ee66'],['LinkedIn','https://www.linkedin.com/in/erick-gonzales-3a0014421/'],['Malt','https://www.malt.com/profile/erickgonzales']];
 document.getElementById('links').innerHTML=links.map(([n,u])=>`<a class="btn${n==='Fiverr'?'':' o'}" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
