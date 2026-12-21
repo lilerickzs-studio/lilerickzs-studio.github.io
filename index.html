@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Erick G. — Diseñador gráfico y asistente virtual en español desde Perú. Portafolio, servicios y CV.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erick G. — Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f4,#1c1024);--band:#2a1638;--ink:light-dark(#22152b,#f3ecf6);--soft:light-dark(#5d4f66,#c9bcd2);--card:light-dark(#fff,#2a1a35);--line:light-dark(#eadfe6,#3d2a4a);--acc:#ff6b4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--band);color:#f3ecf6}
+nav .wrap{display:flex;gap:18px;align-items:center;height:60px;overflow-x:auto}
+nav b{font-family:Sora;margin-right:auto;white-space:nowrap}
+nav a{text-decoration:none;white-space:nowrap;font-size:15px}
+.hero{background:var(--band);color:#f3ecf6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-block:48px 56px}
+.hero h1{font-size:clamp(36px,6vw,56px)}
+.hero p{color:#d9cde2;font-size:17px;max-width:34em}
+.hero img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:4px solid var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tags span{background:#3d2450;padding:6px 12px;border-radius:99px;font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--acc);color:#1c1024;font-weight:600;text-decoration:none;border:0;font:600 16px Inter;cursor:pointer}
+.btn.o{background:transparent;color:inherit;border:2px solid currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+section{padding-block:56px}
+section h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+.lead{color:var(--soft);max-width:40em;margin:0 0 28px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.svc div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.svc h3{font-size:20px;margin-bottom:8px}
+.svc p{margin:0;color:var(--soft)}
+.svc strong{color:var(--acc)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1c1024}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.grid button{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.grid button:focus-visible{outline:3px solid var(--acc)}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;background:#eee}
+.grid span{padding:12px 14px 4px;font-weight:600}
+.grid small{padding:0 14px 14px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.cv img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.cv ul{padding-left:20px;margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}
+.steps div{border-top:4px solid var(--acc);padding-top:12px}
+.contact{background:var(--band);color:#f3ecf6}
+.contact p{color:#d9cde2}
+dialog{border:0;padding:0;border-radius:16px;max-width:min(92vw,900px);background:var(--card);color:var(--ink)}
+dialog img{display:block;max-width:100%;max-height:80vh;margin:auto}
+dialog div{padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+dialog::backdrop{background:#000a}
+footer{padding:24px 0;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.hero .wrap,.cv{grid-template-columns:minmax(0,1fr)}.hero img{max-width:340px}}
+@media(prefers-reduced-motion:no-preference){.grid button{transition:transform .15s}.grid button:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Erick G.</b><a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#cv">CV</a><a href="#contacto">Contacto</a></div></nav>
+
+<header class="hero"><div class="wrap">
+ <div>
+  <h1>Diseño gráfico y asistencia virtual en español</h1>
+  <p>Soy Erick, de Perú. Diseño piezas para redes sociales, menús y promociones desde 2021, y ayudo a negocios y clínicas con correos, agenda, data entry y textos de salud. Estudio Medicina, así que tus contenidos de salud salen claros y bien revisados.</p>
+  <div class="tags"><span>Canva</span><span>Photoshop</span><span>Excel y Google Sheets</span><span>Redacción de salud</span><span>Herramientas de IA</span></div>
+  <div class="row"><a class="btn" href="#trabajos">Ver mis trabajos</a><a class="btn o" href="#contacto">Contáctame</a></div>
+ </div>
+ <img src="erick.jpg" alt="Foto de Erick G.">
+</div></header>
+
+<section id="servicios"><div class="wrap">
+ <h2>Lo que hago por ti</h2>
+ <p class="lead">Trabajo tiempo completo, respondo rápido y ajusto el diseño <strong>hasta que quedes conforme: cambios ilimitados</strong> dentro de lo acordado.</p>
+ <div class="svc" id="svc"></div>
+</div></section>
+
+<section id="trabajos" style="padding-top:0"><div class="wrap">
+ <h2>Trabajos</h2>
+ <p class="lead">Una selección de piezas de diseño, salud y asistencia virtual. Toca una para verla en grande.</p>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="grid"></div>
+ <p class="note">Proyectos de muestra creados para clientes ficticios, para mostrar mi estilo y forma de trabajar.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>Cómo trabajamos</h2>
+ <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="cv" style="padding-top:0"><div class="wrap cv">
+ <div>
+  <h2>CV</h2>
+  <p class="lead" style="margin-bottom:16px">Estudiante de Medicina (Unifranz, desde 2024) y diseñador gráfico freelance desde marzo de 2021.</p>
+  <ul>
+   <li>Piezas publicitarias en Photoshop y Canva para restaurantes: menús, promociones y posts.</li>
+   <li>Redacción de contenidos de salud y prevención en lenguaje claro.</li>
+   <li>Gestión de correos, agenda y archivos en Google Drive.</li>
+   <li>Data entry y reportes en Excel y Google Sheets.</li>
+  </ul>
+  <p><b>Idiomas:</b> español nativo, inglés básico.<br><b>Disponibilidad:</b> tiempo completo hasta el 10 de febrero; luego 6 a 8 horas diarias, 100 % remoto.</p>
+ </div>
+ <button class="grid" style="all:unset;cursor:pointer" id="cvbtn" aria-label="Ver CV en grande"><img src="cv-final.png" alt="CV de Erick Gonzales"></button>
+</div></section>
+
+<section class="contact" id="contacto"><div class="wrap">
+ <h2>¿Trabajamos juntos?</h2>
+ <p>Escríbeme por correo o contrátame en la plataforma que prefieras.</p>
+ <p style="font-size:20px;color:#fff"><b>lexfra16@gmail.com</b></p>
+ <div class="row" id="links"></div>
+</div></section>
+
+<footer><div class="wrap">Erick G. · Perú</div></footer>
+
+<dialog id="dlg"><img id="dimg" alt=""><div><b id="dtxt"></b><button class="btn" id="dclose">Cerrar</button></div></dialog>
+
+<script>
+{
+const svc=[
+ ['Diseño gráfico','Posts y carruseles para Instagram, menús, flyers, promociones y banners. Entrega en PNG y enlace editable de Canva.'],
+ ['Asistente virtual','Correos, agenda, atención por WhatsApp, organización de Drive y tareas administrativas en español.'],
+ ['Data entry y reportes','Ordeno datos en Excel o Google Sheets y armo reportes claros con totales y gráficos.'],
+ ['Contenido de salud','Textos e infografías de prevención para clínicas y profesionales, revisados con criterio médico.']];
+document.getElementById('svc').innerHTML=svc.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const steps=[['Me cuentas','Qué necesitas, tu marca y tus fechas.'],['Primera versión','En 1 a 3 días según el trabajo.'],['Cambios','Ajusto hasta que quede como quieres.'],['Entrega final','Archivos listos y editables.']];
+document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div><h3 style="font-size:19px">${t}</h3><p style="margin:6px 0 0;color:var(--soft)">${d}</p></div>`).join('');
+
+const items=[
+ ['rest1','Promo 2x1 — Sabor Andino','Diseño'],['rest2','Redes de restaurante — Sabor Andino (2)','Diseño'],['rest3','Redes de restaurante — Sabor Andino (3)','Diseño'],
+ ['banner-linkedin','Banner profesional para LinkedIn','Diseño'],['gig-asistente-virtual','Portada de servicio: asistente virtual','Diseño'],['gig-data-entry','Portada de servicio: data entry','Diseño'],
+ ['salud-presion','5 hábitos para la presión arterial','Salud'],['clin1','Telemedicina — Clínica Salud+','Salud'],['clin2','Posts de salud — Clínica Salud+ (2)','Salud'],['clin3','Posts de salud — Clínica Salud+ (3)','Salud'],
+ ['reporte-ventas','Reporte mensual de ventas — Tienda Luna','Asistente virtual'],['kit1','Kit de asistente virtual — Tienda Luna','Asistente virtual'],['kit2','Kit de asistente virtual (2)','Asistente virtual'],['kit3','Kit de asistente virtual (3)','Asistente virtual']];
+const cats=['Todos','Diseño','Salud','Asistente virtual'];
+const grid=document.getElementById('grid'),fil=document.getElementById('filters');
+let cur='Todos';
+const draw=()=>{grid.innerHTML=items.filter(i=>cur==='Todos'||i[2]===cur).map(([f,t,c])=>`<button data-f="${f}" data-t="${t}"><img src="${f}.png" alt="${t}" loading="lazy"><span>${t}</span><small>${c}</small></button>`).join('');
+ fil.innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}${c==='Todos'?' ('+items.length+')':''}</button>`).join('')};
+draw();
+fil.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
+const dlg=document.getElementById('dlg'),di=document.getElementById('dimg'),dt=document.getElementById('dtxt');
+const open=(src,t)=>{di.src=src;di.alt=t;dt.textContent=t;dlg.showModal()};
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(`${b.dataset.f}.png`,b.dataset.t)});
+document.getElementById('cvbtn').addEventListener('click',()=>open('cv-final.png','CV de Erick Gonzales'));
+document.getElementById('dclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const links=[['Fiverr','https://www.fiverr.com/aiszzs'],['Workana','https://www.workana.com/freelancer/d75df1ec020b5681bcb126236bd6ee66'],['LinkedIn','https://www.linkedin.com/in/erick-gonzales-3a0014421/'],['Malt','https://www.malt.com/profile/erickgonzales']];
+document.getElementById('links').innerHTML=links.map(([n,u])=>`<a class="btn${n==='Fiverr'?'':' o'}" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
+}
+</script>
+</body>
+</html>
